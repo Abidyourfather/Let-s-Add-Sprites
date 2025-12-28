@@ -6,9 +6,9 @@ pygame.init()
 SPRITE_COLOR_CHANGE_EVENT = pygame.USEREVENT + 1
 BACKGROUND_COLOR_CHANGE_EVENT = pygame.USEREVENT + 2
 
-Blue = pygame.Color("blue")
-LightBlue = pygame.Color("lightblue")
-Darkblue = pygame.Color("darkblue")
+BLUE = pygame.Color("blue")
+LIGHTBLUE = pygame.Color("lightblue")
+DARKBLUE = pygame.Color("darkblue")
 
 # Sprite color
 YELLOW = pygame.Color("yellow")
@@ -55,3 +55,68 @@ class Sprite(pygame.sprite.Sprite):
     def change_color(self):
         self.image.fill(random.choice([YELLOW, MAGENTA, ORANGE, WHITE]))
     
+    # Function to change the bg color
+    def change_background_color():
+        global bg_color
+        bg_color = random.choice([BLUE, LIGHTBLUE, DARKBLUE])
+
+
+        # Create a group to hold the sprite 
+        all_sprite_list = pygame.sprite.Group()
+        # Instantiane the sprite
+        sp1 = Sprite(WHITE,20,30)
+        # Randomly position the sprite
+        sp1.rect.x = random.randint(0, 480)
+        sp1.rect.y = random.randint(0, 370)
+        # Add the sprite to the group
+        all_sprite_list.add(sp1)
+
+        sp2 = Sprite(WHITE,20,30)
+        # Randomly position the sprite
+        sp2.rect.x = random.randint(0, 480)
+        sp2.rect.y = random.randint(0, 370)
+        # Add the sprite to the group
+        all_sprite_list.add(sp2)
+
+    # Create the game window 
+    screen = pygame.display.set_mode((500, 400))
+    # Set the window title 
+    pygame.display.set_caption("Colorful Bounce")
+    # Set the ititial bg color
+    bg_color = BLUE
+    # Apply the bg color
+    screen.fill(bg_color)
+
+
+    # Game Loop control flag
+    exit = False# Create a clock object to control frame rate
+    clock = pygame.time.Clock()
+
+    # Main game loop
+    while not exit:
+        # Event handling loop
+        for event in pygame.event.get():
+            # if the window's close button is clicked, exit the game
+            if event.type == pygame.QUIT:
+                exit = True
+            # If the sprite color change event is triggered, change the sprite's  color
+            elif event.type == SPRITE_COLOR_CHANGE_EVENT:
+                sp1.change_color()
+                sp2.change_color()
+            # If the background color change event is triggered, change the bg color
+            elif event.type == BACKGROUND_COLOR_CHANGE_EVENT:
+                change_background_color()
+            # Update all Sprites
+            all_sprite_list.update()
+            # Fill the screen with the current bg color 
+            screen.fill(bg_color)
+            # Draw all sprite to the screen
+            all_sprite_list.draw(screen)
+
+            # Refresh the display
+            pygame.display.flip()
+            # Limit the FPS to 240 
+            clock.tick(240)
+
+        # Uninitialize all pygame modules and close the wndow
+        pygame.quit()
